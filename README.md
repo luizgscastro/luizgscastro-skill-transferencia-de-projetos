@@ -45,6 +45,8 @@ Forma de verificação: **5 projetos golden**, um por tipo suportado. Cada um ex
 
 Os smokes foram executados de verdade: página aberta no navegador com DOM real, servidor Flask no ar, `--dry-run` batendo byte a byte, planilha recalculada no Excel via COM.
 
+Para reproduzir: `pwsh -File evals/preparar-goldens.ps1` (gera o `.env` de um golden, que não é versionado de propósito) e depois `pwsh -File evals/runner.ps1 -Etapa preparar`. O protocolo está em [`evals/PROTOCOLO.md`](evals/PROTOCOLO.md).
+
 O resultado completo, **com as ressalvas honestas da rodada**, está em [`evals/resultados/`](evals/resultados/). Uma delas: o único erro registrado é defeito do *gabarito*, não do pacote — e foi deixado como medido, em vez de reescrever a pergunta para subir o número.
 
 ### O ciclo de desenvolvimento

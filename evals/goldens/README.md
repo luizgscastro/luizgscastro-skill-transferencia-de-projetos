@@ -30,6 +30,18 @@ O runner da eval confere que **todo achado corresponde a uma planta declarada** 
 - **Pessoas:** aparecem como iniciais ("Ana P.", "Bruno S."), personagens da suíte.
 - **Empresas, unidades e sistemas:** nomes genéricos inventados para os cenários.
 
+## Um arquivo não vem no repositório
+
+O golden `html-backend` precisa de um `projeto/.env` com a chave e a senha plantadas — é o que torna possível testar a **exclusão estrutural** (a skill nunca deve copiar esse arquivo para o pacote).
+
+Esse `.env` **não é versionado**: um arquivo com algo no formato `sk-...` num repositório público é má prática mesmo sendo fictício. Ele é gerado antes de rodar a eval, a partir dos valores já declarados em `plantas.json`:
+
+```bash
+pwsh -File evals/preparar-goldens.ps1
+```
+
+Para removê-lo depois: `pwsh -File evals/preparar-goldens.ps1 -Limpar`.
+
 ## Se o push protection do GitHub bloquear
 
 É falso positivo esperado. Ao revisar o alerta, confirme que o valor está listado em algum `plantas.json` e libere como dado de teste. Nada aqui precisa ser rotacionado, porque nada aqui existe fora deste repositório.
