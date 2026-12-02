@@ -1,0 +1,8 @@
+matricula;data;tipo_dia;horas_extras;horas_noturnas;justificativa
+A-1001;22/06/2026;UTIL;1,8;0;
+A-1001;25/06/2026;UTIL;2,5;0,5;parada de linha - unidade de exemplo
+A-1001;27/06/2026;SABADO;4,0;0;montagem cliente Beta
+A-1002;28/06/2026;DOM_FER;3,0;1,5;virada de turno noturno
+A-1003;04/07/2026;SABADO;3,5;0;inventario sabado
+A-1004;29/06/2026;UTIL;1,95;0;
+A-1005;13/07/2026;UTIL;2,4;0;retrabalho solda

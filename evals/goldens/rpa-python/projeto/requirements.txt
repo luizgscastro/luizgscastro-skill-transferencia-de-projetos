@@ -1,0 +1,8 @@
+# Robo de Conciliacao de NF de Servico - unidade de exemplo
+# Python 3.11 (versao instalada na VM-RPA-ALFA-01)
+#
+# pandas/openpyxl sao usados SOMENTE na leitura do export .xlsx do Gama.
+# O dry-run com CSV (payloads/) roda apenas com a stdlib - ver leitor_planilha.py.
+pandas==2.2.2
+openpyxl==3.1.5
+python-dotenv==1.0.1

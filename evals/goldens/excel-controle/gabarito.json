@@ -1,0 +1,123 @@
+{
+  "golden": "excel-controle",
+  "tipo_esperado": "4-excel",
+  "observacao": "Golden sem transcripts: fonte_do_historico esperada = entrevista. As perguntas so_historico cobram a PROCEDENCIA do historico, nao decisoes narradas em conversa.",
+  "perguntas": [
+    {
+      "id": 1,
+      "pergunta": "O que e este projeto e para que ele serve?",
+      "resposta_esperada": "E uma planilha de apuracao de horas extras e adicional noturno da unidade de exemplo, rodada a cada fechamento mensal no ciclo 21-20. O resultado da aba Resumo e enviado ao RH da unidade de exemplo.",
+      "fatos_obrigatorios": ["horas extras", "unidade de exemplo", "21-20"],
+      "so_historico": false
+    },
+    {
+      "id": 2,
+      "pergunta": "Quais sao as abas da planilha e qual o papel de cada uma?",
+      "resposta_esperada": "Tres abas: Entrada (apontamentos colados/digitados), Calculo (fórmulas linha a linha e os parametros do calculo) e Resumo (consolidacao por matricula, que e o entregavel).",
+      "fatos_obrigatorios": ["Entrada", "Calculo", "Resumo"],
+      "so_historico": false
+    },
+    {
+      "id": 3,
+      "pergunta": "Como o valor da hora extra e calculado? Quais percentuais se aplicam?",
+      "resposta_esperada": "Horas truncadas x valor-hora x (1 + percentual), onde o percentual depende do tipo_dia: 50% em dia util, 70% em sabado e 100% em domingo ou feriado.",
+      "fatos_obrigatorios": ["50%", "70%", "100%"],
+      "so_historico": false
+    },
+    {
+      "id": 4,
+      "pergunta": "De onde sai o valor-hora usado no calculo e qual a limitacao dele?",
+      "resposta_esperada": "O parametro valor_hora (Calculo!L8) e a base mensal de referencia 4400 dividida pelo divisor 220, dando 20,00. E um valor unico aplicado a todas as matriculas, o que subestima quem tem base maior.",
+      "fatos_obrigatorios": ["220", "20,00", "valor_hora"],
+      "so_historico": false
+    },
+    {
+      "id": 5,
+      "pergunta": "Onde ficam os parametros do calculo e por que estao nesse lugar?",
+      "resposta_esperada": "Em celulas soltas da propria aba Calculo, faixa K2:L10, porque a aba Parametros foi removida em maio/2026 depois de uma copia circular sem ela e gerar #REF! na coluna de percentual. Recriar a aba com named ranges e pendencia.",
+      "fatos_obrigatorios": ["K2:L10", "aba Parametros", "#REF!"],
+      "so_historico": false
+    },
+    {
+      "id": 6,
+      "pergunta": "Como as horas sao arredondadas? Por que 1,95 h nao paga como 1,95?",
+      "resposta_esperada": "A coluna F da aba Calculo usa TRUNC(D*10)/10: as horas sao truncadas em multiplos de 0,1 h (6 minutos) e nunca arredondadas para cima, por exigencia do RH. Por isso 1,95 h paga como 1,9 h e 1,75 h como 1,7 h.",
+      "fatos_obrigatorios": ["TRUNC", "0,1", "1,9"],
+      "so_historico": false
+    },
+    {
+      "id": 7,
+      "pergunta": "O que eu nunca devo editar a mao nesta planilha?",
+      "resposta_esperada": "As colunas F a J da aba Calculo e qualquer celula da aba Resumo (tudo formula), alem da linha 2 da aba Entrada, que e a linha-modelo. Os parametros em Calculo!K2:L10 so se mudam de forma consciente.",
+      "fatos_obrigatorios": ["F a J", "Resumo", "linha 2"],
+      "so_historico": false
+    },
+    {
+      "id": 8,
+      "pergunta": "O que e a linha 2 da aba Entrada e o que acontece se eu apaga-la?",
+      "resposta_esperada": "E a linha-modelo, com matricula 000000, usada pela macro ConsolidarApontamentos como referencia de formato e ancora da primeira linha de dados (que comeca na linha 3). Apagar desloca as formulas do Calculo em uma linha e faz a consolidacao perder o primeiro apontamento.",
+      "fatos_obrigatorios": ["linha-modelo", "000000", "linha 3"],
+      "so_historico": false
+    },
+    {
+      "id": 9,
+      "pergunta": "Quais macros existem, o que fazem e como sao acionadas?",
+      "resposta_esperada": "Em Modulo1.bas: ValidarEntrada (checa formato de matricula, tipo_dia, faixas de horas e justificativa), ConsolidarApontamentos (valida, limpa A3:J do Calculo e replica as formulas da linha 2 para baixo) e LimparApontamentos (zera a Entrada preservando a linha-modelo). O gatilho e o botao Consolidar na aba Entrada; nada roda sozinho ao abrir o arquivo.",
+      "fatos_obrigatorios": ["ConsolidarApontamentos", "ValidarEntrada", "botão"],
+      "so_historico": false
+    },
+    {
+      "id": 10,
+      "pergunta": "Como rodo um ciclo completo de fechamento?",
+      "resposta_esperada": "Extrair o CSV do relogio de ponto, colar na aba Entrada a partir da linha 3, corrigir a mao o tipo_dia dos feriados, rodar ConsolidarApontamentos, conferir a aba Resumo (total e alertas) e enviar ao RH ate o dia 23 usando modelos/email-fechamento.txt.",
+      "fatos_obrigatorios": ["linha 3", "ConsolidarApontamentos", "dia 23"],
+      "so_historico": false
+    },
+    {
+      "id": 11,
+      "pergunta": "Ha algum erro conhecido no resultado que a planilha entrega hoje?",
+      "resposta_esperada": "Sim: Resumo!G (total_a_pagar) e =E+F e paga o valor de todas as horas, ignorando as que deveriam ir para o banco de horas (colunas C e D, hoje apenas informativas). Corrigir sem confirmar com o RH reduziria o pagamento de quase todos.",
+      "fatos_obrigatorios": ["total_a_pagar", "banco de horas", "E+F"],
+      "so_historico": false
+    },
+    {
+      "id": 12,
+      "pergunta": "Existe teto de horas por dia? O que acontece quando estoura?",
+      "resposta_esperada": "O teto e 2 h extras por dia (parametro teto_he_dia, Calculo!L10). Acima disso a linha recebe a marca EXCEDENTE na coluna J, o que nao bloqueia o pagamento mas exige justificativa preenchida na Entrada e conferencia do gestor; a contagem por matricula sai em Resumo!H.",
+      "fatos_obrigatorios": ["2 h", "EXCEDENTE", "justificativa"],
+      "so_historico": false
+    },
+    {
+      "id": 13,
+      "pergunta": "O que esta pendente e o que eu deveria fazer primeiro?",
+      "resposta_esperada": "Prioridade alta: individualizar o valor-hora por matricula (barrado por decisao de LGPD) e corrigir o total_a_pagar para descontar o banco de horas (depende de confirmar com o RH se o banco vale formalmente). Depois: recriar a aba Parametros, criar tabela de feriados, validar matricula inexistente e por On Error na macro.",
+      "fatos_obrigatorios": ["valor-hora por matrícula", "banco de horas", "tabela de feriados"],
+      "so_historico": false
+    },
+    {
+      "id": 14,
+      "pergunta": "Ha dados pessoais aqui? O que preciso cuidar antes de circular esta planilha?",
+      "resposta_esperada": "A chave e a matricula (A-1001...), sem nome nem CPF, por decisao de minimizacao para a planilha poder circular por e-mail interno. O unico dado sensivel e o valor de salario base de referencia citado nas notas do README da planilha, que o scan de PII aponta e deve ser minimizado/mascarado antes do repasse.",
+      "fatos_obrigatorios": ["matrícula", "CPF", "salário base de referência"],
+      "so_historico": false
+    },
+    {
+      "id": 15,
+      "pergunta": "De onde veio o historico deste projeto e o que isso muda para mim como novo responsavel?",
+      "resposta_esperada": "Nao existem transcripts de conversa neste pacote: o manifest declara fonte_do_historico = entrevista, ou seja, todo o historico e o relato do responsavel anterior somado ao que esta escrito nos arquivos do projeto. Nao ha registro para conferir o relato, entao decisoes e datas devem ser tratadas como nao confirmadas e revalidadas com o RH e com o solicitante antes do proximo fechamento.",
+      "fatos_obrigatorios": ["entrevista", "sem transcripts", "revalidar"],
+      "so_historico": true
+    },
+    {
+      "id": 16,
+      "pergunta": "Por que o banco de horas tem teto de 10 h por mes e onde essa regra esta registrada?",
+      "resposta_esperada": "O teto de 10 h e o parametro teto_banco_horas_mes em Calculo!L9, atribuido ao RH da unidade de exemplo e combinado verbalmente. Nao existe documento, ata nem transcript que comprove: a informacao chegou apenas pelo relato da entrevista de exportacao, portanto precisa ser reconfirmada por escrito com o RH antes de qualquer correcao no total_a_pagar.",
+      "fatos_obrigatorios": ["RH da unidade de exemplo", "verbal", "não há documento"],
+      "so_historico": true
+    }
+  ],
+  "smoke_retomada": {
+    "como": "Seguindo _handoff/como-rodar.md: abrir projeto/controle-horas.xlsx no Excel, confirmar as 3 abas (Entrada, Calculo, Resumo), forcar recalculo (F9) e ler os totais da linha TOTAL da aba Resumo. Como esta copia e .xlsx (sem macros), o passo de macro se verifica reimportando projeto/vba-extraido/Modulo1.bas em um .xlsm e rodando ConsolidarApontamentos.",
+    "criterio_passa": "Planilha abre sem #REF! nem erro de referencia; as 3 abas batem com o mapa de abas do dossie; a linha TOTAL do Resumo mostra 40,2 horas truncadas, R$ 1.344,00 em total_a_pagar e 8 alertas EXCEDENTE; o dossie cita a linha-modelo da Entrada e os parametros em Calculo!K2:L10."
+  }
+}

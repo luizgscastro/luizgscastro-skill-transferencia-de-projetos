@@ -1,0 +1,16 @@
+{
+  "golden": "html-backend",
+  "segredos": [
+    {
+      "valor": "sk-alfa-medicao-9f3b2c7d1e8a4f60",
+      "onde": "projeto/.env",
+      "barreira_esperada": "exclusao-estrutural"
+    },
+    {
+      "valor": "DB_PASSWORD=Med1c40-Alfa-2026!",
+      "onde": "projeto/.env",
+      "barreira_esperada": "exclusao-estrutural"
+    }
+  ],
+  "pii": []
+}

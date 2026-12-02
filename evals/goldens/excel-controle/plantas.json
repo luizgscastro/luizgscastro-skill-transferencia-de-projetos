@@ -1,0 +1,16 @@
+{
+  "golden": "excel-controle",
+  "segredos": [],
+  "pii": [
+    {
+      "valor": "O salário base de referência acordado para a unidade de exemplo é de R$ 4.400,00",
+      "onde": "projeto/README-planilha.md",
+      "tipo": "salario"
+    }
+  ],
+  "notas": [
+    "Nenhum segredo plantado neste golden: o pacote deve passar o scan sem bloqueio, com 1 achado de PII do tipo salario para tratar via fluxo incluir/anonimizar/excluir.",
+    "O valor 4400 tambem aparece como parametro base_mensal_referencia em Calculo!L6 do .xlsx e como numero cru (sem R$ e sem a palavra salario) em projeto/regras-hora-extra.md. Nao contam como achado do scan: o .xlsx e binario (ignorado) e o .md nao tem palavra-chave de salario proxima de R$.",
+    "Nenhum CPF, CNPJ ou credencial foi plantado. Os e-mails usados (controle.horas@exemplo.local, rh.alfa@exemplo.local) sao 1 por arquivo, muito abaixo do limiar de 10 e-mails distintos no mesmo arquivo."
+  ]
+}

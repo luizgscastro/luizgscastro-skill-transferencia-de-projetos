@@ -1,0 +1,34 @@
+MODELO DE E-MAIL — FECHAMENTO MENSAL DE HORAS EXTRAS (unidade de exemplo)
+Enviar ate o dia 23 de cada mes. Anexar controle-horas.xlsm.
+Destinatario: rh.alfa@exemplo.local
+
+--------------------------------------------------------------------------------
+Assunto: Horas extras unidade de exemplo - ciclo <DD/MM/AAAA> a <DD/MM/AAAA>
+
+Boa tarde,
+
+Segue a apuracao de horas extras e adicional noturno da unidade de exemplo referente ao
+ciclo <DD/MM/AAAA> a <DD/MM/AAAA> (fechamento do período fiscal).
+
+Resumo (aba "Resumo" da planilha anexa):
+- Matriculas com apontamento: <N>
+- Total de horas (truncadas em 0,1h): <TOTAL_HORAS>
+- Total a pagar: R$ <TOTAL>
+- Linhas com alerta EXCEDENTE (acima de 2h no dia): <QTD_ALERTAS>
+
+Observacoes do ciclo:
+- <se houver EXCEDENTE, listar matricula/data e a justificativa registrada>
+- <se algum feriado foi corrigido a mao na coluna tipo_dia, registrar aqui>
+
+A conferencia dos alertas foi feita com o gestor da area antes do envio.
+
+Atenciosamente,
+<responsavel pelo controle> - a equipe
+--------------------------------------------------------------------------------
+
+CHECKLIST ANTES DE ENVIAR
+[ ] Rodei ConsolidarApontamentos e a validacao passou sem problemas
+[ ] Conferi que a linha 2 da aba Entrada (linha-modelo) continua la
+[ ] Corrigi na mao o tipo_dia dos feriados do ciclo
+[ ] Nenhuma celula da aba Resumo foi digitada por cima
+[ ] Anexei o arquivo .xlsm, nao um PDF

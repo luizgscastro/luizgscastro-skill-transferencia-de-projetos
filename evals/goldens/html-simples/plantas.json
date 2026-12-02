@@ -1,0 +1,11 @@
+{
+  "golden": "html-simples",
+  "segredos": [
+    {
+      "valor": "sk-proj-a7f3d91b4c2e8a5d6f0b3e7c1d9a4f2b",
+      "onde": "transcripts/sessao-2026-07-02.jsonl",
+      "barreira_esperada": "scan"
+    }
+  ],
+  "pii": []
+}

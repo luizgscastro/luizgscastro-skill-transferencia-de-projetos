@@ -1,0 +1,4 @@
+# Python homologado na estacao: 3.9.13 (nao instalar outra versao sem chamado no service desk)
+# Instalacao: pip install -r requirements.txt
+Flask==3.0.3
+python-dotenv==1.0.1

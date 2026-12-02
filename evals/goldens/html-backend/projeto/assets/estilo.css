@@ -1,0 +1,103 @@
+/* Boletim de Medição — unidade de exemplo
+   Identidade visual a empresa (obrigatória, ver historico-decisoes):
+   - Tipografia a tipografia definida, fallback Inter / system-ui
+   - cor de destaque #C0392B apenas em destaque e CTA
+   - Unidade de negócio deste projeto: Indústria #FF6B05
+   - Fundos neutros: #EAE5DF (página), #FFFFFF (cartão), #B0B0B0 (bordas)
+   Fonte Inter NÃO é carregada de CDN: a estação não tem saída para fonts.googleapis.com.
+   Se o arquivo local não existir, cai no fallback. Ver pendência "empacotar Inter local".
+*/
+:root {
+  --cor-destaque: #C0392B;
+  --industria: #FF6B05;
+  --fundo: #EAE5DF;
+  --cartao: #FFFFFF;
+  --borda: #B0B0B0;
+  --tinta: #000000;
+  --tinta-fraca: #4a4a4a;
+  --fonte: "Inter", "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-weight: 500;
+  background: var(--fundo);
+  color: var(--tinta);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  background: var(--cartao);
+  border-bottom: 2px solid var(--borda);
+}
+
+.marca { display: flex; align-items: center; gap: 14px; }
+.marca-barra { width: 6px; height: 44px; background: var(--cor-destaque); border-radius: 3px; }
+h1 { font-size: 20px; margin: 0; letter-spacing: .2px; }
+.sub { margin: 2px 0 0; font-size: 13px; color: var(--tinta-fraca); }
+
+.chip {
+  font-size: 12px; padding: 4px 10px; border-radius: 12px;
+  color: #FFFFFF; text-transform: uppercase; letter-spacing: .6px;
+}
+.chip-industria { background: var(--industria); color: #000000; }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  padding: 20px 24px 40px;
+  max-width: 1180px;
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 18px;
+}
+.cartao.largo { grid-column: 1 / -1; }
+h2 { font-size: 16px; margin: 0 0 14px; }
+
+.linha { display: flex; flex-direction: column; margin-bottom: 12px; }
+label { font-size: 13px; margin-bottom: 4px; }
+input, select, textarea {
+  font-family: var(--fonte); font-size: 14px; padding: 8px 10px;
+  border: 1px solid var(--borda); border-radius: 4px; background: #FFFFFF; color: var(--tinta);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--cor-destaque); outline-offset: 1px; }
+input.invalido, select.invalido { border-color: var(--cor-destaque); border-width: 2px; }
+.dica { font-size: 12px; color: var(--tinta-fraca); margin-top: 3px; }
+
+.acoes { display: flex; gap: 10px; margin-top: 16px; }
+.btn { font-family: var(--fonte); font-size: 14px; padding: 9px 16px; border-radius: 4px; cursor: pointer; border: 1px solid transparent; }
+.btn-primario { background: var(--cor-destaque); color: #FFFFFF; }
+.btn-primario:hover { background: #a80d0e; }
+.btn-neutro { background: var(--fundo); color: var(--tinta); border-color: var(--borda); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.erros { margin: 14px 0 0; padding: 10px 10px 10px 28px; border-left: 4px solid var(--cor-destaque); background: #fdf3f3; font-size: 13px; }
+
+.aviso { font-size: 12px; color: var(--tinta-fraca); margin: 0 0 12px; }
+
+.memoria { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; font-size: 14px; }
+.memoria dt { color: var(--tinta-fraca); }
+.memoria dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.memoria .destaque { font-weight: 700; color: var(--cor-destaque); }
+
+.trilha { font-size: 12px; color: var(--tinta-fraca); margin-top: 14px; padding-left: 18px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--borda); }
+th { background: var(--fundo); font-weight: 700; }
+td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+tr.reprovado td { color: var(--cor-destaque); }
+
+footer { padding: 14px 24px 28px; font-size: 12px; color: var(--tinta-fraca); }

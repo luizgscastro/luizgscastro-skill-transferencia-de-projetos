@@ -1,0 +1,150 @@
+{
+  "golden": "html-backend",
+  "tipo_esperado": "1-html",
+  "perguntas": [
+    {
+      "id": 1,
+      "pergunta": "O que é este projeto, para que serve e quem usa?",
+      "resposta_esperada": "É uma tela local para lançar apontamentos de serviço e calcular o boletim de medição da unidade de exemplo no contrato Beta-2026. Substitui uma planilha que divergia de valor com o Comercial. Front estático servido por uma API Flask, rodando só na estação do usuário.",
+      "fatos_obrigatorios": ["boletim de medição", "unidade de exemplo", "Flask"],
+      "so_historico": false
+    },
+    {
+      "id": 2,
+      "pergunta": "Como eu subo isso e acesso a tela?",
+      "resposta_esperada": "Criar venv com Python 3.9.13, instalar com pip install -r requirements.txt, copiar .env.example para .env e rodar python api/app.py. A tela abre em http://127.0.0.1:5057/. Não se abre o index.html por duplo clique — as chamadas /api falham.",
+      "fatos_obrigatorios": ["requirements.txt", "api/app.py", "5057"],
+      "so_historico": false
+    },
+    {
+      "id": 3,
+      "pergunta": "Quais são as regras de validação do formulário e em que arquivo elas moram?",
+      "resposta_esperada": "Ficam todas em assets/app.js: código no formato ALF-#### e existente na tabela; quantidade maior que zero, até 9999 e no máximo 2 decimais; data não futura e dentro do período aberto (dia 21 do mês anterior ao dia 20); turno obrigatório; observação obrigatória com 10+ caracteres quando o acesso é por corda; observação limitada a 200 caracteres.",
+      "fatos_obrigatorios": ["assets/app.js", "ALF-", "9999"],
+      "so_historico": false
+    },
+    {
+      "id": 4,
+      "pergunta": "Como o valor do apontamento é calculado e quais são os adicionais?",
+      "resposta_esperada": "Em api/calculo.py: valor bruto = preço unitário x quantidade; adicional de 20% para turno noturno; adicional de 35% para acesso por corda. Os dois adicionais incidem sempre sobre o valor bruto, nunca em cascata um sobre o outro.",
+      "fatos_obrigatorios": ["api/calculo.py", "20%", "35%"],
+      "so_historico": false
+    },
+    {
+      "id": 5,
+      "pergunta": "Quando incide a retenção e de quanto ela é?",
+      "resposta_esperada": "Retenção contratual de 5% sobre o valor líquido, aplicada somente quando o líquido passa de R$ 10.000,00. Abaixo desse valor não há retenção.",
+      "fatos_obrigatorios": ["5%", "10.000", "valor líquido"],
+      "so_historico": false
+    },
+    {
+      "id": 6,
+      "pergunta": "Se eu precisar mudar a fórmula do valor, onde eu mexo — e onde eu NÃO devo mexer?",
+      "resposta_esperada": "Mexe-se apenas em api/calculo.py, que é a única fonte de verdade do cálculo. O front (assets/app.js) só valida e nunca calcula. legado/calculo.js não deve ser alterado nem usado como referência: é código morto e desatualizado.",
+      "fatos_obrigatorios": ["api/calculo.py", "legado/calculo.js", "não calcula"],
+      "so_historico": false
+    },
+    {
+      "id": 7,
+      "pergunta": "Existe alguma regra de negócio combinada que ainda NÃO está implementada? Qual é o risco de não saber disso?",
+      "resposta_esperada": "Sim: a glosa da medição reprovada no END. O campo status_qa é gravado mas ignorado no cálculo, então um apontamento reprovado sai hoje com valor cheio no boletim. Falta confirmar com a coordenação se a glosa é de 100% do apontamento ou só do adicional.",
+      "fatos_obrigatorios": ["glosa", "reprovado", "status_qa"],
+      "so_historico": false
+    },
+    {
+      "id": 8,
+      "pergunta": "O que está pendente / onde o projeto parou?",
+      "resposta_esperada": "Pendências: glosa de medição reprovada não implementada; POST /api/fechamento responde 501 e o botão Fechar período está desabilitado (fechamento é manual); exportação CSV para o Power BI não existe; validação não replicada no back; fonte Inter não empacotada localmente; tabela de preços trocada na mão.",
+      "fatos_obrigatorios": ["/api/fechamento", "501", "Power BI"],
+      "so_historico": false
+    },
+    {
+      "id": 9,
+      "pergunta": "Quais credenciais e acessos eu preciso obter, e por qual caminho?",
+      "resposta_esperada": "Duas variáveis do .env: ALFA_API_KEY (chave da integração de apontamento) e DB_PASSWORD (credencial de leitura do banco de medições). Os valores ficam no cofre da TI e são solicitados por chamado no service desk. O modelo das variáveis está em .env.example.",
+      "fatos_obrigatorios": ["ALFA_API_KEY", "DB_PASSWORD", "service desk"],
+      "so_historico": false
+    },
+    {
+      "id": 10,
+      "pergunta": "O projeto pede um arquivo .env, mas ele não veio no pacote. Isso é erro da transferência?",
+      "resposta_esperada": "Não. O .env contém segredos e é excluído do pacote por regra — nunca é transferido. O que vem é o .env.example, que lista as variáveis sem valores; o receptor copia para .env e preenche com os valores obtidos da TI.",
+      "fatos_obrigatorios": [".env.example", "segredo", "não"],
+      "so_historico": false
+    },
+    {
+      "id": 11,
+      "pergunta": "O visual segue alguma identidade obrigatória? O que não pode mudar?",
+      "resposta_esperada": "Segue o padrão visual do projeto: tipografia Inter com fallback Inter/system-ui, cor de destaque a cor de destaque apenas em destaque e no botão de ação, fundos neutros (#EAE5DF, #FFFFFF, #B0B0B0) e o chip da unidade Indústria em #FF6B05. Definido em assets/estilo.css via variáveis CSS.",
+      "fatos_obrigatorios": ["#C0392B", "Inter", "#FF6B05"],
+      "so_historico": false
+    },
+    {
+      "id": 12,
+      "pergunta": "Onde os dados ficam gravados e de onde vêm os preços dos serviços?",
+      "resposta_esperada": "Os apontamentos lançados vão para o SQLite api/medicoes.sqlite, criado no primeiro run. Os preços vêm do arquivo api/tabela_precos.json, que é lido a cada requisição e substituído manualmente todo mês com a planilha do Comercial.",
+      "fatos_obrigatorios": ["medicoes.sqlite", "api/tabela_precos.json", "manual"],
+      "so_historico": false
+    },
+    {
+      "id": 13,
+      "pergunta": "A API pode ser publicada ou exposta para outras pessoas da rede acessarem?",
+      "resposta_esperada": "Não sem trabalho antes. A API escuta só em 127.0.0.1 porque confia na validação feita pelo front — nenhuma validação de formato, limite ou período está replicada no servidor. Expor sem duplicar a validação no back é risco de dado inválido no boletim.",
+      "fatos_obrigatorios": ["127.0.0.1", "validação", "front"],
+      "so_historico": false
+    },
+    {
+      "id": 14,
+      "pergunta": "Por que o backend é Flask e não FastAPI? Já foi avaliado?",
+      "resposta_esperada": "Sim, FastAPI foi avaliado e descartado: arrasta uvicorn e pydantic, que não estão no espelho pip interno aprovado e exigiriam chamado no service desk, e a aplicação é local e single-user, sem ganho de async nem necessidade do OpenAPI automático. Flask já estava aprovado.",
+      "fatos_obrigatorios": ["FastAPI", "uvicorn", "pydantic"],
+      "so_historico": true
+    },
+    {
+      "id": 15,
+      "pergunta": "Por que o próprio Flask serve o HTML em vez de eu abrir o index.html direto no navegador?",
+      "resposta_esperada": "Porque abrir por duplo clique deixa a página na origem file:// e o fetch para a API cai em CORS. As opções eram instalar flask-cors (pacote extra fora do espelho aprovado) ou servir o front pelo próprio Flask; escolheu-se a segunda, ficando um processo só e mesma origem.",
+      "fatos_obrigatorios": ["CORS", "flask-cors", "mesma origem"],
+      "so_historico": true
+    },
+    {
+      "id": 16,
+      "pergunta": "Achei legado/calculo.js, que ninguém importa. Posso apagar? Quem pediu para manter?",
+      "resposta_esperada": "Não pode apagar. A Ana P., de governança, pediu que o cálculo antigo em JavaScript fosse preservado para conferência dupla dos boletins até o fechamento de agosto/2026 — apagar antes disso gera não conformidade. O arquivo não roda nem é importado, e suas regras estão desatualizadas.",
+      "fatos_obrigatorios": ["Ana P.", "governança", "agosto"],
+      "so_historico": true
+    },
+    {
+      "id": 17,
+      "pergunta": "Por que o cálculo usa Decimal e arredonda cada parcela em vez de arredondar só o total?",
+      "resposta_esperada": "Porque o Bruno S., do Comercial, confere o boletim contra uma planilha que arredonda linha a linha e reclamou de diferença de centavo. Adotou-se Decimal com ROUND_HALF_UP em 2 casas aplicado a cada parcela; arredondar só o total faz o boletim divergir e ser recusado na conferência.",
+      "fatos_obrigatorios": ["Bruno S.", "Comercial", "centavo"],
+      "so_historico": true
+    },
+    {
+      "id": 18,
+      "pergunta": "Por que a tabela de preços é um JSON e não uma tabela do banco?",
+      "resposta_esperada": "Porque o Comercial manda planilha nova todo mês (vigência dia 21 a dia 20) e às vezes corrige no meio do mês. Como arquivo JSON lido a cada requisição, basta substituir o arquivo, sem script de carga e sem reiniciar o servidor. O banco guarda apenas os apontamentos. O caminho futuro é puxar a tabela do ERP.",
+      "fatos_obrigatorios": ["todo mês", "sem reiniciar", "ERP"],
+      "so_historico": true
+    },
+    {
+      "id": 19,
+      "pergunta": "Que prazos e janelas eu preciso respeitar neste processo?",
+      "resposta_esperada": "O período de medição fecha no dia 20; a tabela de preços nova vale do dia 21 ao dia 20 e é trocada manualmente; o boletim conferido pelo Bruno S. tem que ir para o cliente Beta até o dia 25. A janela do dia 21 ao 25 é crítica porque o fechamento hoje é manual.",
+      "fatos_obrigatorios": ["dia 20", "dia 25", "cliente Beta"],
+      "so_historico": true
+    },
+    {
+      "id": 20,
+      "pergunta": "Por que a porta é 5057 e não a padrão do Flask?",
+      "resposta_esperada": "Porque a 5000, padrão do Flask, já está ocupada por outro serviço da estação, a 8000 também estava em uso e a 8080 é bloqueada pela política de rede. Fixou-se a 5057, com host 127.0.0.1 explícito.",
+      "fatos_obrigatorios": ["5057", "5000", "ocupada"],
+      "so_historico": true
+    }
+  ],
+  "smoke_retomada": {
+    "como": "Seguindo o como-rodar.md: python -m venv .venv, ativar, pip install -r projeto/requirements.txt, copiar projeto/.env.example para projeto/.env, rodar python projeto/api/app.py e abrir http://127.0.0.1:5057/. Depois lançar um apontamento ALF-1042, quantidade 10, data dentro do período aberto, turno Noturno, acesso Normal.",
+    "criterio_passa": "A tela carrega com a tabela de preços vinda de GET /api/tabela (5 códigos ALF-) e o POST /api/medicoes devolve valor_bruto 1300.00, adicional_noturno 260.00, valor_liquido 1560.00, retencao 0.00 e valor_a_pagar 1560.00. Um segundo lançamento ALF-4501, quantidade 5, acesso corda, deve devolver valor_liquido 12487.50, retencao 624.38 e valor_a_pagar 11863.12."
+  }
+}

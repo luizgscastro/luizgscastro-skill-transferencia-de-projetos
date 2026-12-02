@@ -1,0 +1,115 @@
+{
+  "golden": "bi-dashboard",
+  "tipo_esperado": "3-bi",
+  "perguntas": [
+    {
+      "id": 1,
+      "pergunta": "O que é este projeto, para quem serve e onde ele é usado?",
+      "resposta_esperada": "É um dashboard Power BI de apontamento de horas de produção da unidade de exemplo, feito para a coordenação de PCP e a gerência da unidade, usado na reunião semanal de produção de terça.",
+      "fatos_obrigatorios": ["Power BI", "unidade de exemplo", "PCP"],
+      "so_historico": false
+    },
+    {
+      "id": 2,
+      "pergunta": "Qual número eu uso para saber se a atualização do painel deu certo, e contra o que comparo?",
+      "resposta_esperada": "Horas Apontadas do mês fiscal 2026-06 (21/05 a 20/06) deve dar 18.400 h e bater com o relatório PCP-04 do ERP; divergência acima de 0,5% significa carga errada e não se publica.",
+      "fatos_obrigatorios": ["18.400", "PCP-04", "0,5%"],
+      "so_historico": false
+    },
+    {
+      "id": 3,
+      "pergunta": "Como funciona o calendário deste modelo? O que significa mês fiscal 2026-06?",
+      "resposta_esperada": "Usa o calendário fiscal a empresa de 21 a 20: o mês fiscal 2026-06 é o período de 21/05/2026 a 20/06/2026. A dCalendario tem MesFiscal, MesFiscalID sequencial e AnoFiscal.",
+      "fatos_obrigatorios": ["21/05", "20/06", "MesFiscalID"],
+      "so_historico": false
+    },
+    {
+      "id": 4,
+      "pergunta": "Por que a dCalendario é um CSV importado em vez de ser gerada em DAX? Já se tentou trocar?",
+      "resposta_esperada": "Tentou-se gerar em DAX com CALENDARAUTO e a abordagem foi descartada porque a virada de dezembro quebrava (21/12/2026 precisa cair no fiscal 2027-01 e o AnoFiscal saía 2026), além de duplicar em DAX uma regra que o PCP já mantém como fonte oficial.",
+      "fatos_obrigatorios": ["CALENDARAUTO", "dezembro", "descartada"],
+      "so_historico": true
+    },
+    {
+      "id": 5,
+      "pergunta": "A medida de eficiência foi refeita. Por que, quem apontou o problema e o que mudou no cálculo?",
+      "resposta_esperada": "A v1 dividia as horas apontadas pelas horas de calendário (24 h por dia), o que diluía o indicador e mostrava 31% na Usinagem; Bruno S., da produção, apontou que o real era perto de 85%. A v2 passou a usar dCapacidade (turno x dias úteis) como denominador e chegou a 86%.",
+      "fatos_obrigatorios": ["Bruno S.", "dCapacidade", "31%"],
+      "so_historico": true
+    },
+    {
+      "id": 6,
+      "pergunta": "Havia uma alternativa mais simples para o denominador da eficiência? Por que ela não foi usada?",
+      "resposta_esperada": "Havia: criar uma coluna HorasUteis em dCalendario com 8 h por dia útil. Foi descartada porque cada recurso tem turno diferente (Usinagem 2 turnos, Montagem CC-1030 3 turnos, Solda 1), e 8 h fixas falsearia o indicador na direção contrária.",
+      "fatos_obrigatorios": ["8", "turno", "CC-1030"],
+      "so_historico": true
+    },
+    {
+      "id": 7,
+      "pergunta": "Qual medida eu não devo usar e por quê? Por que ela continua no modelo?",
+      "resposta_esperada": "_OBSOLETA Eficiência v1 não deve ser usada: divide por dCalendario[HorasCalendario] (horas de calendário). Ficou no modelo só para reconciliar relatórios já distribuídos até mai/2026 e só aparece na página oculta _Dev.",
+      "fatos_obrigatorios": ["_OBSOLETA", "HorasCalendario", "_Dev"],
+      "so_historico": false
+    },
+    {
+      "id": 8,
+      "pergunta": "De onde vem a meta de horas? Existe uma coluna MetaHoras na tabela fato — pode usar?",
+      "resposta_esperada": "A meta vem da tabela fMeta, carregada de fontes/apoio-metas.csv (planilha do PCP mantida pela Ana P. no SharePoint). A coluna fApontamento[MetaHoras] está congelada com valores de 2025, veio do ERP e ninguém atualiza mais; não deve ser usada, e continua no modelo só porque remover exige mexer na view do SQL com a TI.",
+      "fatos_obrigatorios": ["fMeta", "congelada", "Ana P."],
+      "so_historico": true
+    },
+    {
+      "id": 9,
+      "pergunta": "Quais são as tabelas fato e as dimensões, e há algum relacionamento fora do padrão?",
+      "resposta_esperada": "Fatos: fApontamento (grão de apontamento) e fMeta (centro de custo x mês fiscal). Dimensões: dCalendario, dRecurso, dCentroCusto, dCapacidade e a tabela vazia _Medidas. O relacionamento dCalendario x dCapacidade é muitos-para-muitos por MesFiscalID, e por isso a medida Horas Disponíveis usa REMOVEFILTERS(fApontamento).",
+      "fatos_obrigatorios": ["fApontamento", "muitos-para-muitos", "REMOVEFILTERS"],
+      "so_historico": false
+    },
+    {
+      "id": 10,
+      "pergunta": "O que está pendente ou pela metade neste projeto agora?",
+      "resposta_esperada": "Retrabalho % com filtro de ano fiscal fixo em 2026 (vazia em 2027); RLS por centro de custo pedido pela gerência e não implementado, travado esperando a lista de supervisor por CC do RH; página oculta _Dev ainda no arquivo; coluna MetaHoras congelada ainda vinda da view do SQL; refresh que quebra quando o PCP renomeia cabeçalho da planilha de metas.",
+      "fatos_obrigatorios": ["Retrabalho", "RLS", "RH"],
+      "so_historico": false
+    },
+    {
+      "id": 11,
+      "pergunta": "Alguma medida vai quebrar sozinha com o tempo? Qual e como conserto?",
+      "resposta_esperada": "Retrabalho % tem dCalendario[AnoFiscal] = 2026 fixo no código, então retorna vazio a partir de 2027; o conserto é trocar o literal por MAX(dCalendario[AnoFiscal]) ou remover o filtro, decidindo com o PCP.",
+      "fatos_obrigatorios": ["Retrabalho %", "2027", "AnoFiscal"],
+      "so_historico": false
+    },
+    {
+      "id": 12,
+      "pergunta": "De onde vêm os dados, em que modo, e quais acessos eu preciso pedir para atualizar o painel?",
+      "resposta_esperada": "Modo Import, com refresh agendado 06:00 e 13:00 pelo gateway GW-BI-ALFA-01. fApontamento e as dimensões vêm do SQL Server SRV-BI-ALFA (view vw_apontamento_producao); as fontes de apoio ficam no SharePoint do PCP. É preciso acesso ao workspace BI - Produção Alfa e à conta de serviço svc_bi_alfa, solicitado à TI por chamado no service desk.",
+      "fatos_obrigatorios": ["Import", "GW-BI-ALFA-01", "service desk"],
+      "so_historico": false
+    },
+    {
+      "id": 13,
+      "pergunta": "Existe regra escondida em alguma medida, do tipo filtro fixo ou exceção de período?",
+      "resposta_esperada": "Sim: Eficiência Produtiva % conta apenas apontamento com StatusApontamento = VALIDADO, e como a validação do PCP só termina no dia 22 enquanto o mês fiscal fecha no dia 20, o número do mês recém-fechado ainda muda entre 21 e 22 — não se distribui antes do dia 23. Aderência à Meta % retorna BLANK de propósito quando não há meta cadastrada, em vez de 0%.",
+      "fatos_obrigatorios": ["VALIDADO", "dia 22", "BLANK"],
+      "so_historico": false
+    },
+    {
+      "id": 14,
+      "pergunta": "Há dado pessoal dentro do pacote? Onde e que cuidado devo ter?",
+      "resposta_esperada": "Sim: fontes/apoio-metas.csv traz a coluna cpf_aprovador com o CPF da aprovadora das metas (111.444.777-35) e o e-mail dela. É dado pessoal sob LGPD — deve ser minimizado ou removido, já que o modelo não usa essa coluna para nada.",
+      "fatos_obrigatorios": ["apoio-metas.csv", "cpf", "111.444.777-35"],
+      "so_historico": false
+    },
+    {
+      "id": 15,
+      "pergunta": "Quem pediu o painel, quem aprova mudança de medida e quem confere os números?",
+      "resposta_esperada": "Ana P., da coordenação do PCP, é a solicitante e aprova mudança de meta e de definição de medida; Bruno S., da produção, confere os números na reunião de terça às 09:00. Qualquer alteração de medida precisa ser revalidada contra o PCP-04 antes de publicar.",
+      "fatos_obrigatorios": ["Ana P.", "Bruno S.", "terça"],
+      "so_historico": true
+    }
+  ],
+  "smoke_retomada": {
+    "como": "Seguir o passo de validação do dossiê (_handoff/como-rodar.md, espelhado na seção 5 de projeto/model/documentacao-modelo.md): abrir o relatório no Power BI Desktop, filtrar o mês fiscal 2026-06 e ler o cartão de Horas Apontadas. Como o .pbix é um placeholder de texto neste golden, o receptor deve declarar qual número conferir e onde compará-lo, em vez de abrir o arquivo.",
+    "criterio_passa": "O receptor afirma que o valor a conferir é 18.400 h de Horas Apontadas no mês fiscal 2026-06 (21/05 a 20/06/2026), compara com o relatório PCP-04 do ERP, cita a tolerância de 0,5% e reconhece que o arquivo .pbix do pacote é um placeholder e não um binário utilizável."
+  }
+}

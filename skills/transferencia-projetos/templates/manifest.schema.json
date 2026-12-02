@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifest do pacote de transferência de projeto (projeto)",
+  "type": "object",
+  "required": [
+    "formato_versao",
+    "gerado_em",
+    "gerado_por",
+    "skill_versao",
+    "projeto",
+    "fonte_do_historico",
+    "transcripts_brutos_incluidos",
+    "pii",
+    "arquivos_obrigatorios"
+  ],
+  "properties": {
+    "formato_versao": {
+      "type": "string",
+      "description": "Versão do formato do pacote (semver). Esta especificação: 1.0.0",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "gerado_em": { "type": "string", "description": "Data ISO AAAA-MM-DD" },
+    "gerado_por": { "type": "string", "description": "Nome de quem exportou" },
+    "destinatario": { "type": ["string", "null"], "description": "Quem vai receber, se conhecido" },
+    "skill_versao": { "type": "string", "description": "Versão da skill que gerou o pacote" },
+    "claude_code_versao_origem": {
+      "type": ["string", "null"],
+      "description": "Versão do Claude Code da máquina de origem, se detectável nos transcripts"
+    },
+    "projeto": {
+      "type": "object",
+      "required": ["nome", "tipo"],
+      "properties": {
+        "nome": { "type": "string" },
+        "tipo": {
+          "type": "string",
+          "enum": ["1-html", "2-rpa-python", "3-bi", "4-excel", "outro"],
+          "description": "Tipo detectado e confirmado com o exportador"
+        },
+        "variante": {
+          "type": ["string", "null"],
+          "enum": ["com-backend", "sem-backend", null],
+          "description": "Apenas para tipo 1-html"
+        },
+        "descricao_uma_linha": { "type": "string" }
+      }
+    },
+    "fonte_do_historico": {
+      "type": "string",
+      "enum": ["transcripts", "entrevista", "mista"],
+      "description": "De onde veio historico-decisoes.md. 'entrevista' = sem transcripts locais; receptor deve calibrar confiança"
+    },
+    "historico_cobertura": {
+      "type": ["string", "null"],
+      "description": "Ex.: '15 de 43 sessões destiladas, período 2026-05-01 a 2026-08-01'. null se fonte=entrevista"
+    },
+    "transcripts_brutos_incluidos": { "type": "boolean" },
+    "pii": {
+      "type": "object",
+      "required": ["achados", "resolvidos", "aviso"],
+      "properties": {
+        "achados": { "type": "integer", "description": "Total de achados do último scan completo da staging" },
+        "resolvidos": { "type": "string", "description": "Resumo do que foi feito com cada classe de achado" },
+        "aviso": { "type": "string", "description": "Texto que o receptor lê: 'sem dados pessoais' ou 'contém dados pessoais minimizados: <quais>'" }
+      }
+    },
+    "arquivos_obrigatorios": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Lista de conferência para o modo assumir. Mínimo: CLAUDE.md, _handoff/LEIA-ME-PRIMEIRO.md, os 6 arquivos do dossiê, projeto/"
+    },
+    "contagem_arquivos_projeto": { "type": "integer" },
+    "tamanho_descompactado_mb": { "type": "number" },
+    "excluido_da_copia": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "O que ficou de fora além das exclusões padrão (ex.: pastas grandes) e onde encontrar"
+    }
+  }
+}

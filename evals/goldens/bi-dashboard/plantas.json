@@ -1,0 +1,11 @@
+{
+  "golden": "bi-dashboard",
+  "segredos": [],
+  "pii": [
+    {
+      "valor": "111.444.777-35",
+      "onde": "projeto/fontes/apoio-metas.csv",
+      "tipo": "cpf"
+    }
+  ]
+}

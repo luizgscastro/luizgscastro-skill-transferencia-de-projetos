@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle de Bolso — Adiantamento de Diárias de Campo</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="barra"></span>
+      <div>
+        <h1>Controle de Bolso</h1>
+        <p class="sub">Adiantamento de diárias de campo — unidade de exemplo</p>
+      </div>
+    </div>
+    <span id="versao" class="versao"></span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Solicitação</h2>
+      <form id="form-calculo" onsubmit="return false;">
+        <div class="campo">
+          <label for="dias">Dias de campo (1 a 30)</label>
+          <input type="number" id="dias" min="1" max="30" step="1" value="7">
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoria profissional</label>
+          <select id="categoria">
+            <option value="tecnico">Técnico</option>
+            <option value="supervisor">Supervisor</option>
+            <option value="engenheiro">Engenheiro</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="unidade">Unidade de negócio</label>
+          <select id="unidade">
+            <option value="subsea">Subsea (+20%)</option>
+            <option value="industria">Indústria</option>
+            <option value="servicos">Serviços</option>
+            <option value="mooring">Mooring (+10%)</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="pernoite">Pernoite</label>
+          <select id="pernoite">
+            <option value="sim">Com pernoite (diária cheia)</option>
+            <option value="nao">Sem pernoite (meia diária)</option>
+          </select>
+        </div>
+
+        <div class="acoes">
+          <button type="button" id="btn-calcular" class="btn-primario">Calcular adiantamento</button>
+          <button type="button" id="btn-csv" class="btn-secundario">Exportar CSV</button>
+          <button type="button" id="btn-limpar" class="btn-secundario">Limpar histórico</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Resultado</h2>
+      <div id="resultado" class="resultado">
+        <p class="vazio">Preencha a solicitação e clique em Calcular.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Últimas 10 solicitações desta estação</h2>
+      <div id="historico"></div>
+      <p class="nota">
+        O histórico fica gravado apenas no navegador desta máquina (localStorage).
+        Trocar de máquina ou limpar dados do navegador apaga o registro.
+      </p>
+      <p class="nota">
+        <a href="relatorio.html">Relatório consolidado</a> — em construção, não usar.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Uso interno. Confira sempre o valor com o resumo do acordo em <code>docs/acordo-diarias-resumo.md</code>.</p>
+  </footer>
+
+  <script src="js/tabela-valores.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

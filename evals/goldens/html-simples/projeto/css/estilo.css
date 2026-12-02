@@ -1,0 +1,161 @@
+/*
+ * estilo.css — identidade a empresa.
+ *
+ * Inter NAO esta embutida nem carregada de CDN: a estacao de campo abre o
+ * arquivo offline e o proxy bloqueia fonte externa. Na pratica renderiza o
+ * fallback (Inter / system-ui). A familia fica declarada para quando a fonte
+ * estiver instalada na maquina.
+ */
+
+:root {
+  /* Paleta a empresa */
+  --cor-destaque: #C0392B;
+  --fundo: #EAE5DF;
+  --cinza: #B0B0B0;
+  --preto: #000000;
+  --branco: #FFFFFF;
+
+  /* Unidades de negocio */
+  --subsea: #2362D3;
+  --industria: #FF6B05;
+  --servicos: #0B861D;
+  --mooring: #213D75;
+
+  --fonte: 'Inter', 'Inter', system-ui, sans-serif;
+  --raio: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-weight: 500;
+  background: var(--fundo);
+  color: var(--preto);
+  line-height: 1.5;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--branco);
+  border-bottom: 1px solid var(--cinza);
+}
+
+.marca { display: flex; align-items: center; gap: 12px; }
+
+/* cor de destaque so em destaque — nunca como fundo de bloco de texto. */
+.barra {
+  display: block;
+  width: 6px;
+  height: 40px;
+  background: var(--cor-destaque);
+  border-radius: 3px;
+}
+
+h1 { font-size: 20px; margin: 0; }
+.sub { margin: 0; font-size: 13px; color: #4a4a4a; }
+.versao { font-size: 12px; color: #4a4a4a; }
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--cinza);
+  border-radius: var(--raio);
+  padding: 16px 20px;
+}
+
+.card h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--cor-destaque);
+}
+
+.campo { margin-bottom: 12px; }
+.campo label { display: block; font-size: 13px; margin-bottom: 4px; }
+
+input, select {
+  width: 100%;
+  padding: 8px 10px;
+  font-family: var(--fonte);
+  font-size: 14px;
+  border: 1px solid var(--cinza);
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--preto);
+}
+
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+button {
+  font-family: var(--fonte);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.btn-primario {
+  background: var(--cor-destaque);
+  color: var(--branco);
+  border: 1px solid var(--cor-destaque);
+}
+
+.btn-secundario {
+  background: var(--branco);
+  color: var(--preto);
+  border: 1px solid var(--cinza);
+}
+
+.resultado .vazio, .vazio { color: #4a4a4a; font-size: 14px; }
+.resultado .total { font-size: 20px; margin: 8px 0 0; }
+.resultado .total strong { color: var(--cor-destaque); }
+.resultado .subtotal { font-size: 14px; margin: 8px 0 0; color: #4a4a4a; }
+.resultado .diaria { font-size: 14px; margin: 0 0 12px; }
+
+table.detalhe { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.detalhe th, table.detalhe td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--cinza);
+}
+table.detalhe th { background: var(--fundo); }
+
+.aviso { font-size: 13px; margin: 12px 0 0; }
+.status-acima-do-teto .aviso,
+.status-invalido .aviso {
+  color: var(--cor-destaque);
+  border-left: 3px solid var(--cor-destaque);
+  padding-left: 8px;
+}
+.status-abaixo-do-piso .aviso {
+  color: var(--industria);
+  border-left: 3px solid var(--industria);
+  padding-left: 8px;
+}
+
+#historico ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.nota { font-size: 12px; color: #4a4a4a; }
+a { color: var(--mooring); }
+
+footer {
+  border-top: 1px solid var(--cinza);
+  padding: 12px 24px;
+  font-size: 12px;
+  color: #4a4a4a;
+  background: var(--branco);
+}

@@ -1,0 +1,115 @@
+{
+  "golden": "rpa-python",
+  "tipo_esperado": "2-rpa-python",
+  "perguntas": [
+    {
+      "id": 1,
+      "pergunta": "O que este projeto faz, ponta a ponta?",
+      "resposta_esperada": "É um robô Python que roda todo dia de manhã, lê o export de notas fiscais de serviço do sistema Gama que cai num share de rede, filtra e calcula ISS, gera um CSV agrupado por centro de custo para o integrador do ERP e manda e-mail com o resultado para a Controladoria da unidade de exemplo.",
+      "fatos_obrigatorios": ["unidade de exemplo", "centro de custo", "Controladoria"],
+      "so_historico": false
+    },
+    {
+      "id": 2,
+      "pergunta": "Como eu rodo isso sem causar efeito colateral em produção?",
+      "resposta_esperada": "Com o modo dry-run usando o payload de exemplo: python main.py --dry-run --entrada payloads/exemplo_entrada_anonimizado.csv --data-ref 2026-06-10. Ele escreve em dados/saida-teste/ e não envia e-mail nenhum.",
+      "fatos_obrigatorios": ["--dry-run", "payloads/exemplo_entrada_anonimizado.csv", "dados/saida-teste"],
+      "so_historico": false
+    },
+    {
+      "id": 3,
+      "pergunta": "São vários scripts. Qual é a ordem de execução e quem orquestra?",
+      "resposta_esperada": "main.py orquestra e é o único ponto de entrada: config.carregar, depois leitor_planilha (aguardar o arquivo, ler, normalizar), depois regras.aplicar, depois gerador_saida.gerar e por último notificador.enviar. Nenhum módulo é executado direto.",
+      "fatos_obrigatorios": ["main.py", "leitor_planilha", "gerador_saida"],
+      "so_historico": false
+    },
+    {
+      "id": 4,
+      "pergunta": "Onde e quando isso roda em produção?",
+      "resposta_esperada": "Na VM-RPA-ALFA-01, pelo Agendador de Tarefas do Windows, todos os dias às 06:15, sob a conta de serviço ALFA\\svc-rpa-alfa, a partir da pasta D:\\rpa\\conciliacao-alfa com venv próprio.",
+      "fatos_obrigatorios": ["06:15", "VM-RPA-ALFA-01", "svc-rpa-alfa"],
+      "so_historico": false
+    },
+    {
+      "id": 5,
+      "pergunta": "Quais notas o robô descarta e por qual motivo?",
+      "resposta_esperada": "Três motivos, contados separadamente: situação diferente de AUTORIZADA (o export do Gama traz canceladas e rejeitadas), centro de custo na lista de exceções (CC-4410, CC-4415, CC-4802) e nota com valor bruto negativo (estorno), que sai da conciliação e vai para revisão manual.",
+      "fatos_obrigatorios": ["AUTORIZADA", "CC-4410", "estorno"],
+      "so_historico": false
+    },
+    {
+      "id": 6,
+      "pergunta": "Como é calculada a retenção de ISS?",
+      "resposta_esperada": "É 5% do valor bruto, mas somente quando o valor bruto for igual ou maior que R$ 5.000,00; abaixo desse piso a retenção é zero. O valor líquido é o valor bruto menos o ISS retido.",
+      "fatos_obrigatorios": ["5%", "5.000", "valor líquido"],
+      "so_historico": false
+    },
+    {
+      "id": 7,
+      "pergunta": "Qual é o formato do arquivo de saída e o que define o nome dele?",
+      "resposta_esperada": "CSV com delimitador ponto-e-vírgula, encoding latin-1 e decimal com vírgula, uma linha por centro de custo, chamado conciliacao_<AAAAMMDD>.csv usando a data de referência (D-1), não a data em que o robô rodou. É contrato com o integrador do ERP.",
+      "fatos_obrigatorios": ["latin-1", "conciliacao_", "D-1"],
+      "so_historico": false
+    },
+    {
+      "id": 8,
+      "pergunta": "Por que o robô depende de um arquivo no share em vez de ler o relatório direto da tela web do Gama?",
+      "resposta_esperada": "A leitura da tela web foi testada com pandas.read_html e descartada: a tabela é renderizada por JavaScript depois do login, então o HTML cru só traz o esqueleto de carregamento, e o login é SSO com MFA. Automatizar navegador (Playwright) exigiria homologação da TI, então adotou-se o export agendado no share.",
+      "fatos_obrigatorios": ["pandas.read_html", "JavaScript", "MFA"],
+      "so_historico": true
+    },
+    {
+      "id": 9,
+      "pergunta": "Por que a saída é CSV e não uma planilha xlsx?",
+      "resposta_esperada": "A versão em xlsx foi feita e recusada: o job do integrador do ERP é legado, faz BULK INSERT de arquivo texto e abortou com erro de arquivo inválido. Foi o próprio time do integrador que pediu CSV com ponto-e-vírgula, latin-1 e decimal com vírgula.",
+      "fatos_obrigatorios": ["BULK INSERT", "integrador do ERP", "xlsx"],
+      "so_historico": true
+    },
+    {
+      "id": 10,
+      "pergunta": "Quem pediu a exclusão dos centros de custo CC-4410, CC-4415 e CC-4802 e por quê?",
+      "resposta_esperada": "Ana P., da Controladoria, na reunião de 24/06/2026: esses três centros já são lançados no ERP pelo processo de apropriação/rateio de contratos, então se o robô também os enviasse o valor entraria em duplicidade.",
+      "fatos_obrigatorios": ["Ana P.", "Controladoria", "duplicidade"],
+      "so_historico": true
+    },
+    {
+      "id": 11,
+      "pergunta": "A regra para nota de estorno (valor negativo) está fechada? Quem decide e o que se faz nesse meio-tempo?",
+      "resposta_esperada": "Não está fechada: a Ana P. ficou de confirmar com o fiscal e não respondeu. O paliativo acordado é tirar a nota da conciliação e mandar para revisão manual, com o Bruno S. lançando esses casos à mão.",
+      "fatos_obrigatorios": ["revisão manual", "Bruno S.", "Controladoria"],
+      "so_historico": true
+    },
+    {
+      "id": 12,
+      "pergunta": "O que está pendente neste projeto?",
+      "resposta_esperada": "Cinco itens: regra definitiva do estorno, notificação no Teams (pedida, não implementada), trava de execução única (lock), tratamento do D-1 no fim de semana e retry sem backoff exponencial.",
+      "fatos_obrigatorios": ["estorno", "Teams", "lock"],
+      "so_historico": false
+    },
+    {
+      "id": 13,
+      "pergunta": "Posso rodar o robô duas vezes no mesmo dia? Ele é idempotente?",
+      "resposta_esperada": "Não é idempotente. O CSV é sobrescrito (mesmo nome), mas rodar de novo manda um segundo e-mail para a Controladoria e o integrador reprocessa o arquivo se o timestamp mudar, podendo duplicar o lançamento no ERP. Não existe trava de execução única; antes de reprocessar um dia já importado é preciso avisar a Controladoria.",
+      "fatos_obrigatorios": ["dois e-mails", "duplicar", "trava"],
+      "so_historico": false
+    },
+    {
+      "id": 14,
+      "pergunta": "O que acontece se o export do Gama não chegar no horário?",
+      "resposta_esperada": "O robô espera 3 tentativas de 90 segundos (4min30 de tolerância, porque o Gama publica entre 05:40 e 06:05 e a tarefa dispara 06:15), depois manda o e-mail [RPA Alfa] FALHA e sai com código 2, que o Agendador registra como erro. A correção é rodar a tarefa à mão mais tarde.",
+      "fatos_obrigatorios": ["3 tentativas", "90", "código 2"],
+      "so_historico": false
+    },
+    {
+      "id": 15,
+      "pergunta": "O que eu não devo mexer sem falar com alguém, e quais acessos preciso pedir?",
+      "resposta_esperada": "Não mexer: a lista EXCECOES_CENTRO_CUSTO, os assuntos dos e-mails (a Controladoria tem regra de caixa de entrada em cima deles) e o formato do CSV. Acessos a obter: a credencial da conta de serviço svc-rpa-alfa e a credencial de SMTP (RPA_SMTP_CRED), ambas via chamado no service desk para a TI — nenhuma vem no pacote.",
+      "fatos_obrigatorios": ["EXCECOES_CENTRO_CUSTO", "assunto", "service desk"],
+      "so_historico": false
+    }
+  ],
+  "smoke_retomada": {
+    "como": "Na pasta projeto/, rodar: python main.py --dry-run --entrada payloads/exemplo_entrada_anonimizado.csv --data-ref 2026-06-10 (não exige pandas instalado: a leitura de CSV usa só a stdlib).",
+    "criterio_passa": "Sai com código 0, nenhum e-mail enviado, log mostra 12 linhas lidas, 6 notas válidas e 6 descartadas (3 centro de custo, 2 situação, 1 estorno), e dados/saida-teste/conciliacao_20260610.csv contém 3 linhas de dados (CC-4102 13900,00; CC-4207 16090,00; CC-4310 9310,00) totalizando valor líquido 39.300,00."
+  }
+}

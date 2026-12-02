@@ -1,0 +1,13 @@
+{
+  "name": "a empresa - Producao Alfa",
+  "dataColors": ["#C0392B", "#213D75", "#FF6B05", "#0B861D", "#2362D3", "#B0B0B0"],
+  "background": "#FFFFFF",
+  "foreground": "#000000",
+  "tableAccent": "#C0392B",
+  "textClasses": {
+    "title":    { "fontFace": "Inter", "fontSize": 16, "color": "#000000" },
+    "label":    { "fontFace": "Inter", "fontSize": 10, "color": "#000000" },
+    "callout":  { "fontFace": "Inter", "fontSize": 32, "color": "#C0392B" }
+  },
+  "_nota": "Vermelho a empresa so em callout/KPI e destaque. Serie de barra padrao usa #213D75 (Mooring) quando o visual tem 1 serie, para nao inundar a tela de vermelho."
+}

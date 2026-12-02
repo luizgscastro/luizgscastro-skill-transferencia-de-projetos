@@ -1,0 +1,141 @@
+// ============================================================================
+// dashboard-producao.pbix — medidas versionadas
+// Projeto: Painel de Produção — unidade de exemplo
+// Export do Tabular Editor 2.x em 2026-07-02
+// Convenção: nome de medida em PT-BR; medida base sem formatação;
+//            percentual sempre com DIVIDE (nunca "/").
+// Tabela de medidas: _Medidas (tabela vazia, apenas organizacional)
+// ============================================================================
+
+
+// ---------------------------------------------------------------------------
+// 1. BASE
+// ---------------------------------------------------------------------------
+
+Horas Apontadas =
+SUM ( fApontamento[HorasApontadas] )
+
+
+// ---------------------------------------------------------------------------
+// 2. Denominador de eficiência.
+//    Horas efetivamente disponíveis = turno x dias úteis do período fiscal,
+//    mantidas em dCapacidade pelo PCP. NÃO usar horas de calendário (24h/dia):
+//    foi exatamente esse o erro da v1 (ver medida obsoleta no fim do arquivo).
+// ---------------------------------------------------------------------------
+
+Horas Disponíveis =
+CALCULATE (
+    SUM ( dCapacidade[HorasDisponiveis] ),
+    REMOVEFILTERS ( fApontamento )
+)
+
+
+// ---------------------------------------------------------------------------
+// 3. Eficiência Produtiva % — v2, vigente desde 2026-06-12.
+//    Regra de negócio: só conta apontamento com StatusApontamento = "VALIDADO".
+//    Apontamento em "PENDENTE" fica fora do numerador (o PCP valida até o dia 22).
+// ---------------------------------------------------------------------------
+
+Eficiência Produtiva % =
+VAR _Validadas =
+    CALCULATE (
+        [Horas Apontadas],
+        KEEPFILTERS ( fApontamento[StatusApontamento] = "VALIDADO" )
+    )
+VAR _Disponiveis = [Horas Disponíveis]
+RETURN
+    DIVIDE ( _Validadas, _Disponiveis )
+
+
+// ---------------------------------------------------------------------------
+// 4. Meta de horas do período fiscal.
+//    A meta vem de fMeta (carregada de fontes/apoio-metas.csv, mantida pelo PCP).
+//    ATENÇÃO: existe a coluna fApontamento[MetaHoras] no modelo — está congelada
+//    desde 2025 e NÃO deve ser usada. Motivo no histórico de conversas.
+// ---------------------------------------------------------------------------
+
+Meta Horas =
+SUM ( fMeta[MetaHoras] )
+
+
+// ---------------------------------------------------------------------------
+// 5. Aderência à Meta %
+//    Sem meta cadastrada para o par (centro de custo, mês fiscal) retorna BLANK
+//    de propósito — visual mostra vazio em vez de 0%, para o PCP notar a falta.
+// ---------------------------------------------------------------------------
+
+Aderência à Meta % =
+IF (
+    ISBLANK ( [Meta Horas] ),
+    BLANK (),
+    DIVIDE ( [Horas Apontadas], [Meta Horas] )
+)
+
+
+// ---------------------------------------------------------------------------
+// 6. Mês fiscal anterior.
+//    dCalendario[MesFiscalID] é inteiro sequencial (1..N) gerado no CSV —
+//    por isso o deslocamento é aritmético e não usa time intelligence:
+//    DATEADD/PREVIOUSMONTH quebram no fiscal do período fiscal.
+// ---------------------------------------------------------------------------
+
+Horas Apontadas Mês Fiscal Anterior =
+VAR _MesAtual = SELECTEDVALUE ( dCalendario[MesFiscalID] )
+RETURN
+    IF (
+        NOT ISBLANK ( _MesAtual ),
+        CALCULATE (
+            [Horas Apontadas],
+            REMOVEFILTERS ( dCalendario ),
+            dCalendario[MesFiscalID] = _MesAtual - 1
+        )
+    )
+
+
+// ---------------------------------------------------------------------------
+// 7. Variação vs mês fiscal anterior
+// ---------------------------------------------------------------------------
+
+Variação MoM Fiscal % =
+VAR _Atual = [Horas Apontadas]
+VAR _Anterior = [Horas Apontadas Mês Fiscal Anterior]
+RETURN
+    DIVIDE ( _Atual - _Anterior, _Anterior )
+
+
+// ---------------------------------------------------------------------------
+// 8. Retrabalho %
+//    PENDÊNCIA CONHECIDA: o filtro de ano fiscal está FIXO em 2026.
+//    Em 2027 esta medida retorna vazio. Trocar o literal por
+//    MAX ( dCalendario[AnoFiscal] ) ou remover o filtro (decidir com o PCP).
+// ---------------------------------------------------------------------------
+
+Retrabalho % =
+VAR _Retrabalho =
+    CALCULATE (
+        [Horas Apontadas],
+        KEEPFILTERS ( fApontamento[TipoApontamento] = "RETRABALHO" ),
+        dCalendario[AnoFiscal] = 2026
+    )
+VAR _Total =
+    CALCULATE (
+        [Horas Apontadas],
+        dCalendario[AnoFiscal] = 2026
+    )
+RETURN
+    DIVIDE ( _Retrabalho, _Total )
+
+
+// ---------------------------------------------------------------------------
+// 9. OBSOLETA — NÃO USAR.
+//    Foi a primeira versão da eficiência (até mai/2026). Dividia pelas horas
+//    de calendário (24h x dias), o que inflava o indicador. Mantida no modelo
+//    apenas para reconciliar números de relatórios antigos já distribuídos.
+//    Só é usada na página oculta "_Dev".
+// ---------------------------------------------------------------------------
+
+_OBSOLETA Eficiência v1 =
+DIVIDE (
+    [Horas Apontadas],
+    SUM ( dCalendario[HorasCalendario] )
+)

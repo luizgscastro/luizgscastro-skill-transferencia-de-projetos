@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!-- Exportado do Agendador de Tarefas da VM-RPA-ALFA-01 em 24/06/2026.
+     Importar com: schtasks /Create /XML RoboConciliacaoAlfa.xml /TN "RoboConciliacaoAlfa"
+     A credencial da conta de servico NAO vai no XML: o Agendador pede no import. -->
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Date>2026-06-24T18:10:00</Date>
+    <Author>ALFA\svc-rpa-alfa</Author>
+    <Description>Conciliacao diaria de NF de servico da unidade Alfa. Le o export do sistema Gama no share, gera o CSV para o integrador do ERP e notifica a Controladoria. Janela: o Gama publica entre 05:40 e 06:05.</Description>
+    <URI>\NID\RoboConciliacaoAlfa</URI>
+  </RegistrationInfo>
+  <Triggers>
+    <CalendarTrigger>
+      <StartBoundary>2026-06-25T06:15:00</StartBoundary>
+      <Enabled>true</Enabled>
+      <ScheduleByDay>
+        <DaysInterval>1</DaysInterval>
+      </ScheduleByDay>
+    </CalendarTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <UserId>ALFA\svc-rpa-alfa</UserId>
+      <LogonType>Password</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <ExecutionTimeLimit>PT30M</ExecutionTimeLimit>
+    <Enabled>true</Enabled>
+    <Priority>7</Priority>
+    <RestartOnFailure>
+      <Interval>PT5M</Interval>
+      <Count>2</Count>
+    </RestartOnFailure>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>D:\rpa\conciliacao-alfa\.venv\Scripts\python.exe</Command>
+      <Arguments>main.py</Arguments>
+      <WorkingDirectory>D:\rpa\conciliacao-alfa</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

@@ -1,0 +1,22 @@
+# Saidas de execucao da eval (contem caminhos da maquina)
+evals/execucao/
+
+# Pacotes gerados
+*.zip
+dist/
+
+# Dados operacionais
+dados/
+
+# Segredos
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boletim de Medição — unidade de exemplo</title>
+  <link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="marca-barra"></span>
+      <div>
+        <h1>Boletim de Medição de Serviços</h1>
+        <p class="sub">unidade de exemplo &middot; contrato Beta-2026 &middot; uso interno</p>
+      </div>
+    </div>
+    <span class="chip chip-industria">Indústria</span>
+  </header>
+
+  <main>
+    <section class="cartao">
+      <h2>Novo apontamento</h2>
+      <form id="form-medicao" novalidate>
+        <div class="linha">
+          <label for="codigo">Código do serviço</label>
+          <input id="codigo" name="codigo" placeholder="ALF-0000" autocomplete="off">
+          <small class="dica">Formato ALF-#### (ver tabela ao lado)</small>
+        </div>
+
+        <div class="linha">
+          <label for="quantidade">Quantidade</label>
+          <input id="quantidade" name="quantidade" inputmode="decimal" placeholder="0,00">
+          <small class="dica">Máximo 9999, até 2 decimais</small>
+        </div>
+
+        <div class="linha">
+          <label for="data_medicao">Data da medição</label>
+          <input id="data_medicao" name="data_medicao" type="date">
+          <small class="dica">Período aberto: dia 21 do mês anterior até dia 20 do mês corrente</small>
+        </div>
+
+        <div class="linha">
+          <label for="turno">Turno</label>
+          <select id="turno" name="turno">
+            <option value="">Selecione</option>
+            <option value="D">Diurno</option>
+            <option value="N">Noturno</option>
+          </select>
+        </div>
+
+        <div class="linha">
+          <label for="acesso">Tipo de acesso</label>
+          <select id="acesso" name="acesso">
+            <option value="normal">Normal</option>
+            <option value="corda">Acesso por corda / altura</option>
+          </select>
+        </div>
+
+        <div class="linha">
+          <label for="status_qa">Status do END (QA)</label>
+          <select id="status_qa" name="status_qa">
+            <option value="pendente">Pendente</option>
+            <option value="aprovado">Aprovado</option>
+            <option value="reprovado">Reprovado</option>
+          </select>
+          <small class="dica">Reprovado ainda NÃO gera glosa automática — ver pendências</small>
+        </div>
+
+        <div class="linha">
+          <label for="observacao">Observação</label>
+          <textarea id="observacao" name="observacao" rows="2" maxlength="200"></textarea>
+          <small class="dica"><span id="contador-obs">0</span>/200</small>
+        </div>
+
+        <div class="acoes">
+          <button type="submit" class="btn btn-primario">Calcular e lançar</button>
+          <button type="button" id="btn-fechamento" class="btn btn-neutro" disabled
+                  title="Endpoint /api/fechamento ainda não implementado">Fechar período</button>
+        </div>
+
+        <ul id="erros" class="erros" hidden></ul>
+      </form>
+    </section>
+
+    <section class="cartao">
+      <h2>Memória de cálculo</h2>
+      <p class="aviso">O valor é sempre calculado pela API. O front nunca calcula — ver
+        <code>_handoff/historico-decisoes.md</code>.</p>
+      <dl id="memoria" class="memoria">
+        <dt>Valor bruto</dt><dd data-campo="valor_bruto">—</dd>
+        <dt>Adicional noturno</dt><dd data-campo="adicional_noturno">—</dd>
+        <dt>Adicional de acesso</dt><dd data-campo="adicional_acesso">—</dd>
+        <dt>Valor líquido</dt><dd data-campo="valor_liquido">—</dd>
+        <dt>Retenção</dt><dd data-campo="retencao">—</dd>
+        <dt class="destaque">Valor a pagar</dt><dd class="destaque" data-campo="valor_a_pagar">—</dd>
+      </dl>
+      <ol id="trilha" class="trilha"></ol>
+    </section>
+
+    <section class="cartao largo">
+      <h2>Tabela de preços vigente</h2>
+      <p class="aviso" id="vigencia">Carregando vigência…</p>
+      <table id="tabela-precos">
+        <thead><tr><th>Código</th><th>Serviço</th><th>Unidade</th><th>Preço unitário</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="cartao largo">
+      <h2>Apontamentos do período</h2>
+      <table id="tabela-medicoes">
+        <thead><tr><th>Data</th><th>Código</th><th>Qtd.</th><th>Turno</th><th>Acesso</th><th>QA</th><th>A pagar</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    Conteúdo interno — unidade de exemplo. Servidor local, porta 5057. Não publicar.
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

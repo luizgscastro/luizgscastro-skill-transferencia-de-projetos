@@ -1,0 +1,11 @@
+{
+  "golden": "rpa-python",
+  "segredos": [
+    {
+      "valor": "senha: a empresa@Rpa2026#svc",
+      "onde": "transcripts/sessao-2026-06-11.jsonl",
+      "barreira_esperada": "scan"
+    }
+  ],
+  "pii": []
+}

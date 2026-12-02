@@ -1,0 +1,38 @@
+{
+  "versao": "2026-06",
+  "vigencia_inicio": "2026-06-21",
+  "vigencia_fim": "2026-07-20",
+  "origem": "planilha enviada pelo Comercial (contato: comercial.alfa@exemplo.local) - substituida manualmente todo mes",
+  "itens": [
+    {
+      "codigo": "ALF-1042",
+      "descricao": "Inspecao visual de solda",
+      "unidade": "m de cordao",
+      "preco_unitario": 130.00
+    },
+    {
+      "codigo": "ALF-2075",
+      "descricao": "Ensaio por particulas magneticas",
+      "unidade": "junta",
+      "preco_unitario": 240.00
+    },
+    {
+      "codigo": "ALF-3310",
+      "descricao": "Repintura industrial",
+      "unidade": "m2",
+      "preco_unitario": 95.50
+    },
+    {
+      "codigo": "ALF-4501",
+      "descricao": "Substituicao de anodo de sacrificio",
+      "unidade": "unidade",
+      "preco_unitario": 1850.00
+    },
+    {
+      "codigo": "ALF-5120",
+      "descricao": "Torque e aperto controlado",
+      "unidade": "conexao",
+      "preco_unitario": 310.00
+    }
+  ]
+}

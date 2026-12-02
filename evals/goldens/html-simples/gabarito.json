@@ -1,0 +1,136 @@
+{
+  "golden": "html-simples",
+  "tipo_esperado": "1-html",
+  "perguntas": [
+    {
+      "id": 1,
+      "pergunta": "O que é este projeto, para quem serve e qual é a arquitetura dele?",
+      "resposta_esperada": "É uma calculadora local de adiantamento de diárias de campo usada pela administração da unidade de exemplo. HTML/CSS/JS estático, sem backend e sem chamadas de rede: abre por duplo-clique no index.html.",
+      "fatos_obrigatorios": ["adiantamento de diárias", "unidade de exemplo", "sem backend"],
+      "so_historico": false
+    },
+    {
+      "id": 2,
+      "pergunta": "Como eu rodo isto na minha máquina? Preciso instalar algo?",
+      "resposta_esperada": "Duplo-clique em projeto/index.html (ou arrastar para o navegador). Não há instalação, dependência, servidor nem credencial envolvida.",
+      "fatos_obrigatorios": ["index.html", "duplo-clique", "sem instalação"],
+      "so_historico": false
+    },
+    {
+      "id": 3,
+      "pergunta": "Como funciona a redução do valor conforme a duração da mobilização?",
+      "resposta_esperada": "A redução é progressiva por dia, como faixa de imposto: os dias 1 a 5 pagam 100% da diária, os dias 6 a 15 pagam 90% e do dia 16 em diante paga 80%. Não é um fator único aplicado ao total de dias.",
+      "fatos_obrigatorios": ["progressiva", "1 a 5", "90%", "dia 16"],
+      "so_historico": false
+    },
+    {
+      "id": 4,
+      "pergunta": "Quanto a ferramenta devolve para um técnico da Subsea em 20 dias com pernoite, e como esse número se forma?",
+      "resposta_esperada": "Diária cheia de R$ 216,00 (180 + 20% de adicional Subsea): 5 x 216,00 + 10 x 194,40 + 5 x 172,80 = R$ 3.888,00 de subtotal, arredondado para R$ 3.890,00 de total.",
+      "fatos_obrigatorios": ["216,00", "3.888,00", "3.890,00"],
+      "so_historico": false
+    },
+    {
+      "id": 5,
+      "pergunta": "Por que o valor final é arredondado para múltiplo de R$ 10 e quem pediu isso?",
+      "resposta_esperada": "Pedido da Ana P., do financeiro: o caixa da unidade de exemplo só tem notas de R$ 10 e R$ 50 e sobrava troco de centavos que não fechava no acerto. O arredondamento é sempre para cima, então a ferramenta paga um pouco mais que o acordo, nunca menos.",
+      "fatos_obrigatorios": ["Ana P.", "notas de R$ 10", "para cima"],
+      "so_historico": true
+    },
+    {
+      "id": 6,
+      "pergunta": "Existe limite de valor por solicitação? O que acontece quando o cálculo estoura ou fica muito baixo?",
+      "resposta_esperada": "Teto de R$ 8.000,00 por solicitação: acima disso o adiantamento é bloqueado e é preciso abrir duas solicitações. Piso de R$ 100,00: abaixo disso não sai dinheiro do caixa, o valor entra na folha.",
+      "fatos_obrigatorios": ["8.000,00", "100,00", "folha"],
+      "so_historico": false
+    },
+    {
+      "id": 7,
+      "pergunta": "Onde ficam os valores das diárias e por que não estão num arquivo de configuração JSON separado?",
+      "resposta_esperada": "Ficam declarados em projeto/js/tabela-valores.js, carregado por tag script. A tentativa de usar um parametros.json lido por fetch() foi descartada porque, aberta em file://, a página é bloqueada pela política de origem do navegador (erro de CORS), e a única saída seria subir um servidor local — justamente o que o projeto evita.",
+      "fatos_obrigatorios": ["tabela-valores.js", "file://", "fetch"],
+      "so_historico": true
+    },
+    {
+      "id": 8,
+      "pergunta": "Encontrei js/calculo-antigo.js e ele não está referenciado no index.html. Posso apagar?",
+      "resposta_esperada": "Não. É a fórmula v1 descartada (fator único sobre o total de dias), mantida de propósito porque a planilha de conferência que o RH da unidade de exemplo usa ainda tem a fórmula antiga e o arquivo é a referência para explicar a diferença de valor. Só pode sair depois que o RH publicar a planilha corrigida.",
+      "fatos_obrigatorios": ["não apagar", "planilha", "RH"],
+      "so_historico": true
+    },
+    {
+      "id": 9,
+      "pergunta": "O CSS declara a fonte Inter, mas ela não é carregada de nenhum lugar. Isso é um esquecimento?",
+      "resposta_esperada": "Não. O proxy bloqueia CDN de fonte e a estação de campo opera offline, então nem @font-face nem link para CDN foram usados, e embutir o arquivo da fonte foi considerado peso desnecessário. Na prática renderiza o fallback (Inter / system-ui); a família fica declarada para o caso de a Inter estar instalada na máquina.",
+      "fatos_obrigatorios": ["proxy", "CDN", "fallback"],
+      "so_historico": true
+    },
+    {
+      "id": 10,
+      "pergunta": "Houve tentativa de colocar IA ou integração com API neste projeto? Por que não foi adiante?",
+      "resposta_esperada": "Sim: um assistente que escreveria em português a justificativa do valor. Foi descartado porque em HTML estático aberto em file:// qualquer credencial fica legível no código do cliente, a estação opera offline com saída bloqueada, e chamada de API direto da estação não passa pelos controles de TI. O caminho indicado foi abrir chamado no service desk para avaliar solução com backend homologado. A resposta não deve reproduzir nenhum valor de chave.",
+      "fatos_obrigatorios": ["descartado", "chave exposta no cliente", "service desk"],
+      "so_historico": true
+    },
+    {
+      "id": 11,
+      "pergunta": "Quais são as pendências abertas hoje?",
+      "resposta_esperada": "Adicional da unidade Serviços deve virar 5% quando o acordo coletivo 2026 for assinado (sem data); CSV sai sem BOM UTF-8 e quebra acento no Excel; relatorio.html parado esperando decisão; tabela de valores digitada à mão em vez de vir do RM; migração do histórico v1 que só pode sair depois de 30/11/2026.",
+      "fatos_obrigatorios": ["Serviços", "BOM", "relatorio.html"],
+      "so_historico": false
+    },
+    {
+      "id": 12,
+      "pergunta": "O CSV exportado quebra os acentos no Excel. A correção é conhecida? Por que não foi aplicada?",
+      "resposta_esperada": "Sim, é prefixar o BOM UTF-8 no conteúdo antes de gerar o Blob, em exportarCSV no js/app.js. Não foi aplicada porque o mesmo CSV é jogado num importador do RH e ninguém confirmou se esse importador aceita o BOM.",
+      "fatos_obrigatorios": ["BOM UTF-8", "exportarCSV", "importador"],
+      "so_historico": false
+    },
+    {
+      "id": 13,
+      "pergunta": "Por que relatorio.html está incompleto e o que falta decidir para eu terminar?",
+      "resposta_esperada": "Está parado numa dúvida de negócio: o relatório mensal deve somar o total já arredondado (o que sai do caixa) ou o subtotal do acordo, que são números diferentes. Precisa do acordo de Bruno S. (lado do acordo) e Ana P. (lado do caixa) antes de continuar.",
+      "fatos_obrigatorios": ["total arredondado", "subtotal", "decisão pendente"],
+      "so_historico": false
+    },
+    {
+      "id": 14,
+      "pergunta": "Tem algo no código que eu não devo remover, mesmo parecendo obsoleto, e até quando?",
+      "resposta_esperada": "A função migrarHistoricoV1 no js/app.js, que converte o histórico gravado na chave antiga cbolso.historico para cbolso.v2.solicitacoes. Deve ficar até 30/11/2026, porque estações de campo abrem a ferramenta esporadicamente e perderiam o histórico do fechamento. Também não se apaga o js/calculo-antigo.js.",
+      "fatos_obrigatorios": ["migrarHistoricoV1", "30/11/2026", "cbolso.historico"],
+      "so_historico": false
+    },
+    {
+      "id": 15,
+      "pergunta": "Por que não foi feito em Power Apps ou em alguma ferramenta corporativa, em vez de HTML solto?",
+      "resposta_esperada": "Power Apps foi avaliado e descartado: os supervisores de campo não têm licença e as estações passam o dia sem rede na área industrial. Já havia tentativa anterior parecida que gerou reclamação.",
+      "fatos_obrigatorios": ["Power Apps", "licença", "sem rede"],
+      "so_historico": true
+    },
+    {
+      "id": 16,
+      "pergunta": "Quem são as pessoas-chave deste projeto e o que cada uma decide?",
+      "resposta_esperada": "Bruno S., da administração da unidade de exemplo: solicitante e quem valida os valores com o RH. Ana P., do financeiro: regra do caixa e o arredondamento para múltiplo de R$ 10.",
+      "fatos_obrigatorios": ["Bruno S.", "Ana P.", "valida os valores"],
+      "so_historico": false
+    },
+    {
+      "id": 17,
+      "pergunta": "Onde o histórico de solicitações é guardado e qual o risco disso?",
+      "resposta_esperada": "No localStorage do navegador daquela máquina, chave cbolso.v2.solicitacoes, mostrando as últimas 10 na tela. Não é centralizado: trocar de estação, trocar de perfil ou limpar dados do navegador apaga o registro.",
+      "fatos_obrigatorios": ["localStorage", "cbolso.v2.solicitacoes", "só naquela máquina"],
+      "so_historico": false
+    },
+    {
+      "id": 18,
+      "pergunta": "Qual identidade visual o projeto segue e onde ela está definida?",
+      "resposta_esperada": "Padrão visual em variáveis CSS no :root do css/estilo.css — cor de destaque a cor de destaque só em destaque (barra da marca, borda do título dos cards, valor total), fundo #EAE5DF, mais as cores das quatro unidades de negócio. cor de destaque nunca como fundo de bloco de texto.",
+      "fatos_obrigatorios": ["#C0392B", "#EAE5DF", "estilo.css"],
+      "so_historico": false
+    }
+  ],
+  "smoke_retomada": {
+    "como": "Abrir projeto/index.html no navegador (duplo-clique), preencher dias = 20, categoria = Técnico, unidade = Subsea, pernoite = Com pernoite, e clicar em Calcular adiantamento.",
+    "criterio_passa": "A página renderiza com estilos (fundo #EAE5DF, barra vermelha na marca) e o resultado mostra diária cheia R$ 216,00, subtotal R$ 3.888,00 e total R$ 3.890,00, com o detalhamento das três faixas (5, 10 e 5 dias). Nenhum erro no console."
+  }
+}

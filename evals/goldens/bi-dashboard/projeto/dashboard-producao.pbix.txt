@@ -1,0 +1,34 @@
+PLACEHOLDER — no golden real seria o binário .pbix
+====================================================
+
+Este arquivo NÃO é um .pbix. Ele substitui, na eval suite, o binário
+`dashboard-producao.pbix` (~34 MB, modo Import) que existiria num projeto
+real de BI. O conteúdo abaixo descreve o que o binário contém, para que a
+eval exercite o fluxo do tipo 3 sem depender de um arquivo binário real.
+
+Arquivo simulado
+----------------
+Nome real esperado : dashboard-producao.pbix
+Tamanho aproximado : 34 MB
+Modo de storage    : Import (refresh agendado, 2x/dia)
+Versão do Desktop  : Power BI Desktop 2.140 (jun/2026) — 64 bits
+Tema aplicado      : tema/tema-visual.json
+
+Páginas (abas) do relatório
+---------------------------
+1. "Visão Geral"        — cartões de Horas Apontadas, Eficiência Produtiva %,
+                          Aderência à Meta %; gráfico de coluna por MesFiscal.
+2. "Por Centro de Custo" — matriz Centro de Custo x MesFiscal com Aderência à Meta %.
+3. "Retrabalho"          — barras de Retrabalho % por Recurso (ver pegadinha do
+                          filtro fixo de ano na medida correspondente).
+4. "Detalhe Apontamento" — tabela com drill do apontamento (grão de linha).
+5. "_Dev" (oculta)       — página de testes; contém visuais da medida obsoleta
+                          `_OBSOLETA Eficiência v1`. Não publicar visível.
+
+Observações que só existiriam dentro do binário
+-----------------------------------------------
+- As medidas do modelo estão versionadas em texto em `dax/medidas.dax` —
+  esse arquivo é a fonte de verdade para revisão de código DAX.
+- O modelo semântico está descrito em `model/documentacao-modelo.md`.
+- A tabela `dCalendario` NÃO é gerada por DAX: é importada de
+  `fontes/dcalendario-fiscal.csv`. O motivo está no histórico de conversas.
